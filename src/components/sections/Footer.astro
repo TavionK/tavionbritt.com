@@ -1,13 +1,14 @@
 ---
-import logoSmall from '../../assets/logoSmall.svg?raw'
+import logoWhite from '../../assets/logoWhite.svg?raw'
 ---
 
-<footer class="bg-footer border-line flex flex-col justify-between gap-2 border-t px-5 py-4 text-sm md:flex-row md:px-14 md:py-8">
-  <span
-    aria-hidden="true"
-    class="text-accent [&>svg]:h-auto [&>svg]:w-6 md:[&>svg]:w-8"
-    set:html={logoSmall}
-  />
-  <p class="text-muted">Built with semantic HTML & a real focus ring</p>
-  <p class="text-muted">&copy; 2026</p>
+<footer class="bg-footer">
+  <div class="wrap flex flex-wrap items-center justify-between gap-3 py-6 text-sm text-mist">
+    <span
+      class="[&>svg]:h-7 [&>svg]:w-auto"
+      set:html={logoWhite}
+    />
+    <span>Built with semantic HTML and a real focus ring</span>
+    <span>&copy; 2026</span>
+  </div>
 </footer>

@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content'
+
+const allPosts = await getCollection('writing', ({ data }) => !data.draft)
+const posts = allPosts
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3)
+
+const [featured, ...rest] = posts
+---
+
+<section id="writing" aria-labelledby="writing-heading" class="section-pad">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">(03) Writing</span>
+      <h2 id="writing-heading">Deep dives, build notes and what I'm working on.</h2>
+    </div>
+
+    {
+      posts.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-[22px] items-stretch">
+          <!-- Featured post -->
+          <a href={`/writing/${featured.id.replace(/\/index$/, '')}`} class="ally-ring feat-card">
+            <div class="cover-bg min-h-[210px] flex-1 flex items-end p-6 text-white">
+              <span class="text-[13.5px] font-semibold bg-white/[.12] border border-mist/35 rounded-full px-3 py-[5px]">
+                Latest
+              </span>
+            </div>
+            <div class="p-[22px_24px_24px] grid gap-2.5">
+              <span class="text-[14px] font-medium text-muted">
+                {featured.data.series}: {featured.data.readTime}
+              </span>
+              <span class="font-serif font-medium text-[clamp(24px,2.6vw,32px)] leading-[1.15] tracking-[-0.01em] text-ink text-balance">
+                {featured.data.title}
+              </span>
+              <p class="text-muted m-0">{featured.data.dek}</p>
+            </div>
+          </a>
+
+          <!-- Side posts -->
+          <div class="flex flex-col gap-3.5">
+            {rest.map((post) => (
+              <a
+                href={`/writing/${post.id.replace(/\/index$/, '')}`}
+                class="ally-ring wrow-card"
+              >
+                <span class="text-[14px] font-medium text-muted">
+                  {post.data.series}: {post.data.readTime}
+                </span>
+                <span class="font-serif font-medium text-[clamp(21px,2vw,24px)] leading-[1.15] text-ink text-balance">
+                  {post.data.title}
+                </span>
+                <p class="text-muted m-0 text-[15px]">{post.data.dek}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div class="border border-dashed border-mist rounded-2xl p-8 text-center">
+          <p class="text-muted text-[17px]">
+            First article coming soon.
+          </p>
+        </div>
+      )
+    }
+
+    <div class="mt-[22px]">
+      <a href="/writing" class="ally-ring btn-ghost inline-flex">See all writing</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+---
+---
+
+<section id="a11y" aria-labelledby="a11y-heading" class="navy grain section-pad">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num text-mist">(01) Accessibility work</span>
+      <h2 id="a11y-heading" class="text-white">
+        Audits and fixes, written up so teams can act on them.
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-[22px]">
+      <!-- Card 1: Site audit -->
+      <article
+        aria-labelledby="a11y-card-1"
+        class="proj-card proj-card-navy ally-ring-gold"
+      >
+        <!-- Illustration -->
+        <div
+          class="aspect-[4/3] border-b border-line/30 overflow-hidden grid place-items-center p-[7%] bg-gradient-to-br from-[#E4E8F0] to-bg"
+          aria-hidden="true"
+        >
+          <div
+            class="w-[min(78%,340px)] aspect-[8.5/11] bg-white border border-line rounded-[6px] p-[9%_9%_7%] flex flex-col gap-2 text-[12.5px] text-muted"
+            style="box-shadow:0 18px 30px -22px rgba(23,35,64,.5)"
+          >
+            <strong class="font-serif font-medium text-[18px] leading-[1.1] text-ink border-t-2 border-gold pt-2.5">
+              Accessibility audit
+            </strong>
+            <span>A Northern Virginia landscaping company</span>
+            <ul class="flex flex-wrap gap-1 mt-auto list-none p-0 m-0">
+              {['Automated scan','Keyboard','Reflow','Contrast','Forms','VoiceOver'].map(tag => (
+                <li class="bg-soft text-ink rounded-[5px] px-[7px] py-0.5 text-[11.5px]">{tag}</li>
+              ))}
+            </ul>
+            <em class="not-italic text-[11.5px]">Based on WCAG-EM, tested to WCAG 2.2 AA</em>
+          </div>
+        </div>
+
+        <div class="p-[22px_24px_24px] flex flex-col gap-3 flex-1">
+          <h3 id="a11y-card-1" class="font-serif font-medium text-[26px] leading-[1.15] text-ink m-0">
+            Small business website audit
+          </h3>
+          <p class="text-muted text-[15px] m-0">
+            A full manual and automated audit of a local service company's site, with
+            each issue tied to a WCAG criterion, who it affects, and how to fix it.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Audit methods">
+            {['Audit report','WCAG-EM','VoiceOver'].map(tag => (
+              <li class="font-mono font-medium text-[13px] leading-none px-[10px] py-[7px] rounded-[7px] bg-soft whitespace-nowrap">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-1.5">
+            <span class="text-[14px] text-muted italic">Write-up coming soon</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: QueryLock fixes -->
+      <article
+        aria-labelledby="a11y-card-2"
+        class="proj-card proj-card-navy ally-ring-gold"
+      >
+        <!-- Illustration: before/after contrast -->
+        <div
+          class="aspect-[4/3] border-b border-line/30 overflow-hidden grid grid-cols-2 gap-3.5 items-center p-[8%] bg-soft"
+          aria-hidden="true"
+        >
+          <div class="bg-white border border-line rounded-xl p-4 grid gap-2.5 hatch">
+            <small class="text-[13px] font-semibold text-muted">Before, fails</small>
+            <span class="font-semibold text-[17px]" style="color:#8D96A8">Get early access</span>
+            <strong class="font-serif font-medium text-[30px] leading-none">2.4:1</strong>
+          </div>
+          <div class="bg-white border border-line rounded-xl p-4 grid gap-2.5">
+            <small class="text-[13px] font-semibold text-muted">After, passes</small>
+            <span class="font-semibold text-[17px] text-ink">Get early access</span>
+            <strong class="font-serif font-medium text-[30px] leading-none">14.6:1</strong>
+          </div>
+          <code class="col-span-2 font-mono text-[13px] bg-ink text-white rounded-lg px-3.5 py-3">
+            &lt;svg aria-hidden=&quot;true&quot;&gt;
+          </code>
+        </div>
+
+        <div class="p-[22px_24px_24px] flex flex-col gap-3 flex-1">
+          <h3 id="a11y-card-2" class="font-serif font-medium text-[26px] leading-[1.15] text-ink m-0">
+            QueryLock accessibility fixes
+          </h3>
+          <p class="text-muted text-[15px] m-0">
+            Found and fixed contrast failures and decorative SVGs that screen readers
+            were announcing, on a live startup marketing site.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Fix categories">
+            {['Contrast','Screen readers','Before and after'].map(tag => (
+              <li class="font-mono font-medium text-[13px] leading-none px-[10px] py-[7px] rounded-[7px] bg-soft whitespace-nowrap">
+                {tag}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-1.5">
+            <span class="text-[14px] text-muted italic">Write-up coming soon</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

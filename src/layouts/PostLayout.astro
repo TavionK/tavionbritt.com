@@ -1,0 +1,120 @@
+---
+import Layout from './Layout.astro'
+import Header from '../components/sections/Header.astro'
+import Footer from '../components/sections/Footer.astro'
+import { getCollection } from 'astro:content'
+
+const { post, headings } = Astro.props
+const { title, dek, pubDate, series, readTime } = post.data
+
+const allPosts = await getCollection('writing', ({ data }) => !data.draft)
+const sorted = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+)
+const idx = sorted.findIndex((p) => p.id === post.id)
+const next = idx > 0 ? sorted[idx - 1] : null
+const prev = idx < sorted.length - 1 ? sorted[idx + 1] : null
+
+const h2s = headings.filter((h: { depth: number }) => h.depth === 2)
+---
+
+<Layout title={`${title} — Tavion Britt`} description={dek}>
+  <Header />
+  <main id="main-content">
+    <!-- Post header -->
+    <header class="section-pad border-b border-line">
+      <div class="wrap max-w-[800px]">
+        <span class="section-num block mb-4">{series}</span>
+        <h1 class="mb-6">{title}</h1>
+        <p class="text-muted text-[18px] mb-6">{dek}</p>
+        <p class="font-mono text-[13.5px] text-muted">
+          {
+            pubDate.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })
+          }
+          {' · '}{readTime}
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap max-w-[800px] section-pad grid gap-10 md:grid-cols-[minmax(0,1fr)_200px] items-start">
+      <!-- Article body -->
+      <article>
+        <div class="prose max-w-none">
+          <slot />
+        </div>
+      </article>
+
+      <!-- Table of contents (desktop) -->
+      {
+        h2s.length > 0 && (
+          <nav
+            aria-label="Table of contents"
+            class="hidden md:block sticky top-[96px] text-[14px]"
+          >
+            <p class="font-mono font-medium text-gold uppercase tracking-widest text-[13px] mb-3">
+              On this page
+            </p>
+            <ol class="grid gap-2 list-none p-0 m-0">
+              {h2s.map((h: { slug: string; text: string }) => (
+                <li>
+                  <a
+                    href={`#${h.slug}`}
+                    class="ally-ring text-muted hover:text-ink transition-colors"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+    </div>
+
+    <!-- Keep reading -->
+    {
+      (prev || next) && (
+        <section aria-label="Keep reading" class="border-t border-line section-pad">
+          <div class="wrap">
+            <p class="font-mono font-medium text-gold uppercase tracking-widest text-[13px] mb-6">
+              Keep reading
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {prev && (
+                <a
+                  href={`/writing/${prev.id.replace(/\/index$/, '')}`}
+                  class="ally-ring wrow-card"
+                >
+                  <span class="text-[13px] font-medium text-muted uppercase tracking-wide">
+                    ← Previous
+                  </span>
+                  <span class="font-serif font-medium text-[22px] leading-[1.15] text-ink">
+                    {prev.data.title}
+                  </span>
+                </a>
+              )}
+              {next && (
+                <a
+                  href={`/writing/${next.id.replace(/\/index$/, '')}`}
+                  class="ally-ring wrow-card sm:text-right"
+                >
+                  <span class="text-[13px] font-medium text-muted uppercase tracking-wide">
+                    Next →
+                  </span>
+                  <span class="font-serif font-medium text-[22px] leading-[1.15] text-ink">
+                    {next.data.title}
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </main>
+  <Footer />
+</Layout>

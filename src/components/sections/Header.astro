@@ -1,25 +1,32 @@
 ---
 import Nav from './Nav.astro'
-import logoSmall from '../../assets/logoSmall.svg?raw'
-import fullLogo from '../../assets/logoFull.svg?raw'
+import logoInk from '../../assets/logoInk.svg?raw'
+import tbMark from '../../assets/tbMark.svg?raw'
 ---
 
 <header
   id="site-header"
-  class="border-line bg-surface sticky top-0 z-10 flex items-center justify-between border-b px-5 py-5 transition-transform duration-300 md:px-14 md:py-8"
+  class="frosted sticky top-0 z-10 transition-transform duration-300"
 >
-  <a
-    href="/"
-    aria-label="Tavion Britt logo, go to homepage"
-    class="ally-ring text-accent"
-  >
-    <span class="md:hidden [&>svg]:h-auto [&>svg]:w-8" set:html={logoSmall} />
-    <span
-      class="hidden md:block [&>svg]:h-8 [&>svg]:w-auto"
-      set:html={fullLogo}
-    />
-  </a>
-  <Nav />
+  <nav class="wrap flex items-center justify-between gap-4 min-h-[72px] py-2.5" aria-label="Main">
+    <a
+      href="/"
+      aria-label="Tavion Britt, home"
+      class="ally-ring flex-shrink-0"
+    >
+      <!-- Mobile: standalone TB mark in gold -->
+      <span
+        class="text-gold md:hidden [&>svg]:h-7 [&>svg]:w-auto"
+        set:html={tbMark}
+      />
+      <!-- Desktop: full horizontal lockup -->
+      <span
+        class="hidden md:block [&>svg]:h-[34px] [&>svg]:w-auto"
+        set:html={logoInk}
+      />
+    </a>
+    <Nav />
+  </nav>
 </header>
 
 <script>

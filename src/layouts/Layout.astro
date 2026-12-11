@@ -1,32 +1,32 @@
 ---
 import '../styles/global.css'
-const { title } = Astro.props
+const { title, description } = Astro.props
+const metaDesc =
+  description ??
+  'Tavion Britt — Accessibility engineer. I find barriers and build the fix.'
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" sizes="any" href="/favicon.ico" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=JetBrains+Mono:wght@500&display=swap"
       rel="stylesheet"
     />
     <meta name="generator" content={Astro.generator} />
-    <meta
-      name="description"
-      content="Tavion Britt — Frontend developer building fast, accessible interfaces with React, Next.js, and Astro."
-    />
+    <meta name="description" content={metaDesc} />
     <title>{title}</title>
   </head>
   <body>
     <a
       href="#main-content"
-      class="ally-ring sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:bg-accent focus-visible:px-4 focus-visible:py-2 focus-visible:rounded-md focus-visible:text-black"
+      class="ally-ring sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:bg-ink focus-visible:text-white focus-visible:px-4 focus-visible:py-2 focus-visible:rounded-lg"
     >
       Skip to main content
     </a>

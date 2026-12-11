@@ -1,0 +1,24 @@
+---
+type CalloutType = 'note' | 'warning' | 'tip'
+const { type = 'note', label } = Astro.props as { type?: CalloutType; label?: string }
+
+const styles: Record<CalloutType, { border: string; bg: string; label: string }> = {
+  note: { border: 'border-gold', bg: 'bg-soft', label: 'Note' },
+  warning: { border: 'border-[#B42318]', bg: 'bg-[#FFF5F5]', label: 'Warning' },
+  tip: { border: 'border-[#137333]', bg: 'bg-[#F0FFF4]', label: 'Tip' },
+}
+
+const { border, bg, label: defaultLabel } = styles[type]
+---
+
+<aside
+  class={`not-prose my-6 rounded-xl border-l-4 ${border} ${bg} px-5 py-4`}
+  role="note"
+>
+  <p class="font-semibold text-[14px] uppercase tracking-wide text-ink mb-1.5">
+    {label ?? defaultLabel}
+  </p>
+  <div class="text-[16px] text-muted [&>p]:m-0">
+    <slot />
+  </div>
+</aside>
