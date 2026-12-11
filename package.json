@@ -14,13 +14,13 @@
   "dependencies": {
     "@lucide/astro": "^1.46.0",
     "@tailwindcss/vite": "^4.3.0",
-    "astro": "^7.3.2",
+    "astro": "^7.5.0",
     "lucide-react": "^1.46.0",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {
     "prettier": "^3.8.4",
-    "prettier-plugin-astro": "^0.14.1",
+    "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.0"
   }
 }
