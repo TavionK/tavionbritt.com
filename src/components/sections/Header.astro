@@ -14,7 +14,10 @@ import fullLogo from '../../assets/logoFull.svg?raw'
     class="ally-ring text-accent"
   >
     <span class="md:hidden [&>svg]:h-auto [&>svg]:w-8" set:html={logoSmall} />
-    <span class="hidden md:block [&>svg]:h-8 [&>svg]:w-auto" set:html={fullLogo} />
+    <span
+      class="hidden md:block [&>svg]:h-8 [&>svg]:w-auto"
+      set:html={fullLogo}
+    />
   </a>
   <Nav />
 </header>
@@ -23,13 +26,17 @@ import fullLogo from '../../assets/logoFull.svg?raw'
   const header = document.getElementById('site-header')
   let lastY = window.scrollY
 
-  window.addEventListener('scroll', () => {
-    const currentY = window.scrollY
-    if (currentY > lastY && currentY > 80) {
-      header?.classList.add('-translate-y-full')
-    } else {
-      header?.classList.remove('-translate-y-full')
-    }
-    lastY = currentY
-  }, { passive: true })
+  window.addEventListener(
+    'scroll',
+    () => {
+      const currentY = window.scrollY
+      if (currentY > lastY && currentY > 80) {
+        header?.classList.add('-translate-y-full')
+      } else {
+        header?.classList.remove('-translate-y-full')
+      }
+      lastY = currentY
+    },
+    { passive: true },
+  )
 </script>

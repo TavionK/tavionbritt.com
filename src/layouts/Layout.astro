@@ -5,8 +5,8 @@ const { title } = Astro.props
 
 <!doctype html>
 <html lang="en">
-  <head
-    ><meta charset="UTF-8" />
+  <head>
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -17,14 +17,19 @@ const { title } = Astro.props
       rel="stylesheet"
     />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content="Tavion Britt — Frontend developer building fast, accessible interfaces with React, Next.js, and Astro." />
+    <meta
+      name="description"
+      content="Tavion Britt — Frontend developer building fast, accessible interfaces with React, Next.js, and Astro."
+    />
     <title>{title}</title>
   </head>
   <body>
     <a
       href="#main-content"
       class="ally-ring sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:bg-accent focus-visible:px-4 focus-visible:py-2 focus-visible:rounded-md focus-visible:text-black"
-    >Skip to main content</a>
+    >
+      Skip to main content
+    </a>
     <slot />
   </body>
 </html>

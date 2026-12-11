@@ -57,9 +57,9 @@ Personal portfolio site for Tavion Britt — a frontend developer focused on fas
 
 ## Commands
 
-| Command           | Action                                      |
-| :---------------- | :------------------------------------------ |
-| `npm install`     | Install dependencies                        |
-| `npm run dev`     | Start local dev server at `localhost:4321`  |
-| `npm run build`   | Build for production to `./dist/`           |
-| `npm run preview` | Preview production build locally            |
+| Command           | Action                                     |
+| :---------------- | :----------------------------------------- |
+| `npm install`     | Install dependencies                       |
+| `npm run dev`     | Start local dev server at `localhost:4321` |
+| `npm run build`   | Build for production to `./dist/`          |
+| `npm run preview` | Preview production build locally           |
