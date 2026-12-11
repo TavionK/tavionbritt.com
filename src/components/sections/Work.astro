@@ -16,7 +16,7 @@ import { projects } from '../../data/projects.ts'
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-[22px]">
       {
-        projects.map((project) => (
+        projects.slice(0, 2).map((project) => (
           <Project
             num={project.num}
             title={project.title}
@@ -31,6 +31,10 @@ import { projects } from '../../data/projects.ts'
           />
         ))
       }
+    </div>
+
+    <div class="mt-[22px]">
+      <a href="/work" class="ally-ring btn-ghost inline-flex">See all work</a>
     </div>
   </div>
 </section>

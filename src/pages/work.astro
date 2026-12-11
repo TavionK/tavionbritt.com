@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/sections/Header.astro'
+import Footer from '../components/sections/Footer.astro'
+import Project from '../components/ui/Project.astro'
+import { projects } from '../data/projects.ts'
+---
+
+<Layout
+  title="Work — Tavion Britt"
+  description="Sites and apps I've built, each keyboard-tested and checked with axe DevTools before shipping."
+>
+  <Header />
+  <main id="main-content">
+    <section aria-labelledby="work-heading" class="section-pad">
+      <div class="wrap">
+        <span class="section-num block mb-4">(02) Built</span>
+        <h1 id="work-heading" class="mb-4 max-w-[22ch]">
+          Sites I've built, and checked before they shipped.
+        </h1>
+        <p class="text-muted text-[18px] max-w-[48ch] mb-12">
+          Every project is keyboard-tested and run through axe DevTools. The
+          a11y note on each card says what I found and fixed.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-[22px]">
+          {
+            projects.map((project) => (
+              <Project
+                num={project.num}
+                title={project.title}
+                category={project.category}
+                desc={project.desc}
+                a11yNote={project.a11yNote}
+                ghUrl={project.ghUrl}
+                demoUrl={project.demoUrl}
+                image={project.image}
+                imageAlt={project.imageAlt}
+                badges={project.badges}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
