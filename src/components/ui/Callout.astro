@@ -15,10 +15,10 @@ const { border, bg, label: defaultLabel } = styles[type]
   class={`not-prose my-6 rounded-xl border-l-4 ${border} ${bg} px-5 py-4`}
   role="note"
 >
-  <p class="font-semibold text-[14px] uppercase tracking-wide text-ink mb-1.5">
+  <p class="font-semibold text-sm uppercase tracking-wide text-ink mb-1.5">
     {label ?? defaultLabel}
   </p>
-  <div class="text-[16px] text-muted [&>p]:m-0">
+  <div class="text-base text-muted [&>p]:m-0">
     <slot />
   </div>
 </aside>

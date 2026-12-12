@@ -18,12 +18,12 @@ import { projects } from '../data/projects.ts'
         <h1 id="work-heading" class="mb-4 max-w-[22ch]">
           Sites I've built, and checked before they shipped.
         </h1>
-        <p class="text-muted text-[18px] max-w-[48ch] mb-12">
+        <p class="text-muted text-lg max-w-[48ch] mb-12">
           Every project is keyboard-tested and run through axe DevTools. The
           a11y note on each card says what I found and fixed.
         </p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-[22px]">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5.5">
           {
             projects.map((project) => (
               <Project

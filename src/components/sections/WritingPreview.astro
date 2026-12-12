@@ -18,16 +18,16 @@ const [featured, ...rest] = posts
 
     {
       posts.length > 0 ? (
-        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-[22px] items-stretch">
+        <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] gap-5.5 items-stretch">
           <!-- Featured post -->
           <a href={`/writing/${featured.id.replace(/\/index$/, '')}`} class="ally-ring feat-card">
-            <div class="cover-bg min-h-[210px] flex-1 flex items-end p-6 text-white">
-              <span class="text-[13.5px] font-semibold bg-white/[.12] border border-mist/35 rounded-full px-3 py-[5px]">
+            <div class="cover-bg min-h-52.5 flex-1 flex items-end p-6 text-white">
+              <span class="text-[13.5px] font-semibold bg-white/[.12] border border-mist/35 rounded-full px-3 py-1.25">
                 Latest
               </span>
             </div>
             <div class="p-[22px_24px_24px] grid gap-2.5">
-              <span class="text-[14px] font-medium text-muted">
+              <span class="text-sm font-medium text-muted">
                 {featured.data.series}: {featured.data.readTime}
               </span>
               <span class="font-serif font-medium text-[clamp(24px,2.6vw,32px)] leading-[1.15] tracking-[-0.01em] text-ink text-balance">
@@ -44,7 +44,7 @@ const [featured, ...rest] = posts
                 href={`/writing/${post.id.replace(/\/index$/, '')}`}
                 class="ally-ring wrow-card"
               >
-                <span class="text-[14px] font-medium text-muted">
+                <span class="text-sm font-medium text-muted">
                   {post.data.series}: {post.data.readTime}
                 </span>
                 <span class="font-serif font-medium text-[clamp(21px,2vw,24px)] leading-[1.15] text-ink text-balance">
@@ -64,7 +64,7 @@ const [featured, ...rest] = posts
       )
     }
 
-    <div class="mt-[22px]">
+    <div class="mt-5.5">
       <a href="/writing" class="ally-ring btn-ghost inline-flex">See all writing</a>
     </div>
   </div>

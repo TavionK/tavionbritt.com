@@ -24,7 +24,7 @@ const series = ["A Coder's Journey", 'Accessibility'] as const
         <h1 id="writing-heading" class="mb-4 max-w-[22ch]">
           Deep dives, build notes and what I'm working on.
         </h1>
-        <p class="text-muted text-[18px] max-w-[48ch] mb-12">
+        <p class="text-muted text-lg max-w-[48ch] mb-12">
           Two ongoing series: Accessibility (audits, fixes, methods) and A
           Coder's Journey (a learning journal).
         </p>
@@ -41,7 +41,7 @@ const series = ["A Coder's Journey", 'Accessibility'] as const
                 if (group.length === 0) return null
                 return (
                   <div class="mb-14">
-                    <h2 class="font-mono font-medium text-[14px] text-muted tracking-widest uppercase mb-6">
+                    <h2 class="font-mono font-medium text-sm text-muted tracking-widest uppercase mb-6">
                       {s}
                     </h2>
                     <ul class="grid gap-3">
@@ -51,7 +51,7 @@ const series = ["A Coder's Journey", 'Accessibility'] as const
                             href={`/writing/${post.id.replace(/\/index$/, '')}`}
                             class="ally-ring wrow-card block"
                           >
-                            <span class="text-[14px] font-medium text-muted">
+                            <span class="text-sm font-medium text-muted">
                               {post.data.pubDate.toLocaleDateString('en-US', {
                                 year: 'numeric',
                                 month: 'long',
