@@ -11,6 +11,13 @@
   --color-line:   #DDE1EA;
   --color-soft:   #ECEFF5;
   --color-footer: #111A31;
+  /* "before" state in the homepage contrast demo; low contrast on purpose */
+  --color-fail-demo: #8D96A8;
+
+  --shadow-hero:   0 1px 1px rgba(23,35,64,.06), 0 4px 8px -2px rgba(23,35,64,.08), 0 24px 48px -16px rgba(23,35,64,.22), 0 60px 90px -40px rgba(23,35,64,.3);
+  --shadow-panel:  inset 0 1px 0 #fff, 0 18px 40px -28px rgba(23,35,64,.3);
+  --shadow-doc:    0 18px 30px -22px rgba(23,35,64,.5);
+  --shadow-drawer: -8px 0 32px rgba(23,35,64,.2);
 
   --font-serif: 'Newsreader', Georgia, serif;
   --font-sans:  'Inter', system-ui, sans-serif;
