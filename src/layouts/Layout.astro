@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-const { title, description } = Astro.props
+const { title, description, ogImage, ogImageAlt } = Astro.props
 const metaDesc =
   description ??
   'Tavion Britt — Accessibility engineer. I find barriers and build the fix.'
@@ -22,6 +22,23 @@ const metaDesc =
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={metaDesc} />
     <title>{title}</title>
+    {
+      ogImage && (
+        <>
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={metaDesc} />
+          <meta property="og:image" content={ogImage} />
+          {ogImageAlt !== undefined && (
+            <meta property="og:image:alt" content={ogImageAlt} />
+          )}
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:image" content={ogImage} />
+          {ogImageAlt !== undefined && (
+            <meta name="twitter:image:alt" content={ogImageAlt} />
+          )}
+        </>
+      )
+    }
   </head>
   <body>
     <a

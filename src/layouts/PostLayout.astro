@@ -1,11 +1,20 @@
 ---
+import { Image, getImage } from 'astro:assets'
 import Layout from './Layout.astro'
 import Header from '../components/sections/Header.astro'
 import Footer from '../components/sections/Footer.astro'
 import { getCollection } from 'astro:content'
+import defaultBanner from '../assets/default-banner.png'
 
 const { post, headings } = Astro.props
-const { title, dek, pubDate, series, readTime } = post.data
+const { title, dek, pubDate, series, readTime, cover, ogImageAlt } = post.data
+
+const bannerSrc = cover ?? defaultBanner
+
+const ogImg = await getImage({ src: bannerSrc, format: 'webp', width: 1200 })
+const ogImageUrl = Astro.site
+  ? new URL(ogImg.src, Astro.site).href
+  : ogImg.src
 
 const allPosts = await getCollection('writing', ({ data }) => !data.draft)
 const sorted = allPosts.sort(
@@ -18,9 +27,26 @@ const prev = idx < sorted.length - 1 ? sorted[idx + 1] : null
 const h2s = headings.filter((h: { depth: number }) => h.depth === 2)
 ---
 
-<Layout title={`${title} — Tavion Britt`} description={dek}>
+<Layout
+  title={`${title} — Tavion Britt`}
+  description={dek}
+  ogImage={ogImageUrl}
+  ogImageAlt={ogImageAlt}
+>
   <Header />
   <main id="main-content">
+    <!-- Post banner -->
+    <div class="border-b border-line">
+      <div class="wrap pt-10 pb-0">
+        <Image
+          src={bannerSrc}
+          alt=""
+          class="w-full rounded-t-2xl"
+          loading="eager"
+        />
+      </div>
+    </div>
+
     <!-- Post header -->
     <header class="section-pad border-b border-line">
       <div class="wrap">

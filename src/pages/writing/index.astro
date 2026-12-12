@@ -1,8 +1,10 @@
 ---
+import { Image } from 'astro:assets'
 import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
 import Header from '../../components/sections/Header.astro'
 import Footer from '../../components/sections/Footer.astro'
+import defaultBanner from '../../assets/default-banner.png'
 
 const allPosts = await getCollection('writing', ({ data }) => !data.draft)
 const posts = allPosts.sort(
@@ -45,27 +47,37 @@ const series = ["A Coder's Journey", 'Accessibility'] as const
                       {s}
                     </h2>
                     <ul class="grid gap-3">
-                      {group.map((post) => (
-                        <li>
-                          <a
-                            href={`/writing/${post.id.replace(/\/index$/, '')}`}
-                            class="ally-ring wrow-card block"
-                          >
-                            <span class="text-sm font-medium text-muted">
-                              {post.data.pubDate.toLocaleDateString('en-US', {
-                                year: 'numeric',
-                                month: 'long',
-                                day: 'numeric',
-                              })}{' '}
-                              · {post.data.readTime}
-                            </span>
-                            <span class="font-serif font-medium text-[clamp(21px,2vw,24px)] leading-[1.15] text-ink text-balance">
-                              {post.data.title}
-                            </span>
-                            <p class="text-muted m-0 text-[15px]">{post.data.dek}</p>
-                          </a>
-                        </li>
-                      ))}
+                      {group.map((post) => {
+                        const thumb = post.data.card ?? post.data.cover ?? defaultBanner
+                        return (
+                          <li>
+                            <a
+                              href={`/writing/${post.id.replace(/\/index$/, '')}`}
+                              class="ally-ring wrow-card overflow-hidden p-0 block"
+                            >
+                              <Image
+                                src={thumb}
+                                alt=""
+                                class="w-full h-44 object-cover"
+                              />
+                              <div class="px-[22px] py-5 grid gap-2">
+                                <span class="text-sm font-medium text-muted">
+                                  {post.data.pubDate.toLocaleDateString('en-US', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                  })}{' '}
+                                  · {post.data.readTime}
+                                </span>
+                                <span class="font-serif font-medium text-[clamp(21px,2vw,24px)] leading-[1.15] text-ink text-balance">
+                                  {post.data.title}
+                                </span>
+                                <p class="text-muted m-0 text-[15px]">{post.data.dek}</p>
+                              </div>
+                            </a>
+                          </li>
+                        )
+                      })}
                     </ul>
                   </div>
                 )
