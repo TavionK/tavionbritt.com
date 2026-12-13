@@ -547,7 +547,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: radial-gradient(70% 90% at 0% 0%, #22325A, transparent 65%),
+    background: radial-gradient(70% 90% at 0% 0%, #22325A 0%, transparent 60%),
       var(--color-ink);
     color: #fff;
   }
