@@ -597,7 +597,7 @@
   .post-card {
     display: flex;
     align-items: stretch;
-    gap: 72px;
+    gap: 40px;
     padding: 28px 32px;
     background: #fff;
     border: 1px solid var(--color-line);
