@@ -8,14 +8,12 @@ import defaultBanner from '../assets/default-banner.png'
 import tbMark from '../assets/tbMark.svg?raw'
 
 const { post, headings } = Astro.props
-const { title, dek, pubDate, series, cover, ogImageAlt } = post.data
+const { title, dek, pubDate, series, ogImageAlt } = post.data
 
 const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length
 const readTime = post.data.readTime ?? `${Math.ceil(wordCount / 220)} min read`
 
-const bannerSrc = cover ?? defaultBanner
-
-const ogImg = await getImage({ src: bannerSrc, format: 'webp', width: 1200 })
+const ogImg = await getImage({ src: post.data.card ?? defaultBanner, format: 'webp', width: 1200 })
 const ogImageUrl = Astro.site
   ? new URL(ogImg.src, Astro.site).href
   : ogImg.src

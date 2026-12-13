@@ -11,8 +11,6 @@ const writing = defineCollection({
       pubDate: z.coerce.date(),
       series: z.enum(['Accessibility', "A Coder's Journey"]),
       readTime: z.string().optional(),
-      cover: image().optional(),
-      coverAlt: z.string().optional(),
       card: image().optional(),
       ogImageAlt: z.string().optional(),
       draft: z.boolean().optional().default(false),
