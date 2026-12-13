@@ -1,0 +1,158 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/sections/Header.astro'
+import Footer from '../components/sections/Footer.astro'
+import StackCard from '../components/ui/StackCard.astro'
+import StackCardItem from '../components/ui/StackCardItem.astro'
+import { projects } from '../data/projects.ts'
+
+const featuredProjects = [projects[0], projects[1], projects[3]]
+---
+
+<Layout
+  title="About — Tavion Britt"
+  description="I build web apps and care a lot about making them work for everyone."
+>
+  <Header />
+  <main id="main-content">
+
+    <!-- Hero band -->
+    <section class="whero" aria-labelledby="about-heading">
+      <div class="wrap py-[clamp(44px,6vw,80px)]">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mist list-none p-0 m-0">
+            <li><a href="/" class="ally-ring-white text-mist hover:text-white underline-offset-4">Home</a></li>
+            <li aria-hidden="true" class="text-mist">/</li>
+            <li class="text-mist">About</li>
+          </ol>
+        </nav>
+        <h1 id="about-heading" class="text-white mt-3.5 text-[clamp(40px,5vw,60px)]">
+          About
+        </h1>
+        <p class="text-mist text-lg max-w-[38em] mt-4 mb-0">
+          I'm Tavion. I build web apps, and I care a lot about making them work for everyone. By day I manage web content and accessibility for a local government. Outside of that, I build my own projects from scratch, mostly in React, TypeScript and Next.js.
+        </p>
+      </div>
+    </section>
+
+    <!-- What I build -->
+    <section aria-labelledby="build-heading" class="bg-white section-pad">
+      <div class="wrap">
+        <h2 id="build-heading" class="mb-5">What I build</h2>
+        <p class="text-muted text-[17.5px] max-w-[52ch] mb-10">
+          I like building full apps end to end, from the first sketch to the database to the last keyboard test. Every project here was built from scratch and tested for accessibility along the way.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-10">
+          {featuredProjects.map((project) => (
+            <article aria-labelledby={`proj-${project.num}`} class="proj-card ally-ring-gold">
+              <div class="p-[22px_24px_24px] flex flex-col gap-3 flex-1">
+
+                <h3 id={`proj-${project.num}`} class="font-serif font-medium text-[22px] leading-[1.15] tracking-[-0.01em] text-ink m-0">
+                  {project.title}
+                </h3>
+                <p class="text-muted text-[15px] m-0 flex-1">{project.desc}</p>
+                <div class="flex gap-5 mt-auto pt-1.5">
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — live site (opens in a new tab)`} class="ally-ring inline-flex items-center gap-1.5 font-semibold min-h-11 underline underline-offset-4 decoration-[1.5px] hover:decoration-gold">
+                      Live site ↗
+                    </a>
+                  )}
+                  {project.ghUrl && (
+                    <a href={project.ghUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} — GitHub (opens in a new tab)`} class="ally-ring inline-flex items-center gap-1.5 font-semibold min-h-11 underline underline-offset-4 decoration-[1.5px] hover:decoration-gold">
+                      GitHub
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-8">
+          <a href="/work" class="ally-ring btn-ghost inline-flex">See all work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How I got into accessibility -->
+    <section aria-labelledby="origin-heading" class="section-pad">
+      <div class="wrap">
+        <h2 id="origin-heading" class="mb-8 max-w-[22ch]">How I got into accessibility</h2>
+        <div class="grid gap-5 max-w-[65ch]">
+          <p class="text-muted text-[17.5px]">
+            I first came across accessibility in 2022, in Google's UX design course. I liked UI and UX design, but I didn't love it, so I moved on to Scrimba's frontend path. Accessibility showed up there too.
+          </p>
+          <p class="text-muted text-[17.5px]">
+            Then it became a big part of my day job. The Department of Justice set clear accessibility requirements for state and local government websites under the ADA, and that's when I really learned how to test. It's also when I saw that a site can meet the technical requirements and still be a terrible experience for the person using it.
+          </p>
+          <p class="text-muted text-[17.5px]">
+            That's when it clicked for me. After five minutes of testing, I was ready to break my computer in half. For a lot of people, that isn't a test. It's every day.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outside of code -->
+    <section aria-labelledby="outside-heading" class="bg-white section-pad">
+      <div class="wrap">
+        <h2 id="outside-heading" class="mb-8 max-w-[22ch]">Outside of code</h2>
+        <p class="text-muted text-[17.5px] max-w-[65ch]">
+          When I'm not at a keyboard, I'm usually on a basketball court, cooking, or planning my next trip.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tools I use -->
+    <section id="tools" aria-labelledby="tools-heading" class="section-pad">
+      <div class="wrap">
+        <h2 id="tools-heading" class="mb-4">Tools I use</h2>
+        <p class="text-muted text-lg max-w-[48ch] mb-16">
+          Built on web standards first. Frameworks and libraries only where they add real value.
+        </p>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <StackCard title="Core">
+            <StackCardItem item="HTML" num="01" />
+            <StackCardItem item="CSS" num="02" />
+            <StackCardItem item="JavaScript" num="03" />
+            <StackCardItem item="TypeScript" num="04" />
+          </StackCard>
+          <StackCard title="Framework">
+            <StackCardItem item="React" num="05" />
+            <StackCardItem item="Next.js" num="06" />
+            <StackCardItem item="Astro" num="07" />
+            <StackCardItem item="Tailwind CSS" num="08" />
+            <StackCardItem item="Radix" num="09" />
+          </StackCard>
+          <StackCard title="Platform">
+            <StackCardItem item="Supabase" num="10" />
+            <StackCardItem item="Git" num="11" />
+            <StackCardItem item="Netlify" num="12" />
+          </StackCard>
+          <StackCard title="Practice">
+            <StackCardItem item="Accessibility" num="A11y" />
+            <StackCardItem item="Performance" num="Perf" />
+          </StackCard>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <div class="bg-white section-pad">
+      <div class="wrap">
+        <p class="text-[17.5px]">
+          Want to follow along? <a
+            href="/writing"
+            class="ally-ring font-medium underline underline-offset-4 decoration-[1.5px] hover:decoration-gold"
+          >Read my writing</a> or <a
+            href="https://www.linkedin.com/in/tavionb/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ally-ring font-medium underline underline-offset-4 decoration-[1.5px] hover:decoration-gold"
+          >connect with me on LinkedIn</a>.
+        </p>
+      </div>
+    </div>
+
+  </main>
+  <Footer />
+</Layout>
