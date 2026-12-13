@@ -491,7 +491,9 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: var(--color-bg);
+    background: radial-gradient(70% 90% at 0% 0%, #22325A 0%, transparent 60%),
+      var(--color-ink);
+    color: #fff;
   }
 
   .phead-bg::after {

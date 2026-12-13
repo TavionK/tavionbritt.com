@@ -49,23 +49,23 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
   <main id="main-content">
 
     <!-- Post header -->
-    <div class="phead-bg border-b border-line">
+    <div class="phead-bg border-b border-white/15">
       <div class="wrap py-[clamp(36px,5vw,64px)]">
         <nav aria-label="Breadcrumb">
-          <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-muted list-none p-0 m-0">
-            <li><a href="/" class="ally-ring text-ink hover:underline underline-offset-4">Home</a></li>
+          <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mist list-none p-0 m-0">
+            <li><a href="/" class="ally-ring-white text-mist hover:text-white underline-offset-4">Home</a></li>
             <li aria-hidden="true">/</li>
-            <li><a href="/writing" class="ally-ring text-ink hover:underline underline-offset-4">Writing</a></li>
+            <li><a href="/writing" class="ally-ring-white text-mist hover:text-white underline-offset-4">Writing</a></li>
             <li aria-hidden="true">/</li>
             <li>{series}</li>
           </ol>
         </nav>
-        <h1 class="mt-[18px] text-[clamp(38px,5vw,58px)]">{title}</h1>
-        <p class="text-[19px] text-muted max-w-[36em] mt-[18px]">{dek}</p>
-        <div class="flex flex-wrap items-center gap-x-[18px] gap-y-[10px] mt-[26px] text-[15px] text-muted">
-          <span class="flex items-center gap-[10px] text-ink font-semibold">
+        <h1 class="mt-[18px] text-[clamp(38px,5vw,58px)] text-white">{title}</h1>
+        <p class="text-[19px] text-mist max-w-[36em] mt-[18px]">{dek}</p>
+        <div class="flex flex-wrap items-center gap-x-[18px] gap-y-[10px] mt-[26px] text-[15px] text-mist">
+          <span class="flex items-center gap-[10px] text-white font-semibold">
             <span
-              class="w-10 h-10 rounded-full bg-ink grid place-items-center flex-shrink-0 text-gold [&>svg]:w-[22px] [&>svg]:h-auto"
+              class="w-10 h-10 rounded-full bg-white/15 grid place-items-center flex-shrink-0 text-gold [&>svg]:w-[22px] [&>svg]:h-auto"
               aria-hidden="true"
               set:html={tbMark}
             ></span>
@@ -73,7 +73,7 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
           </span>
           <span>{formattedDate}</span>
           <span>{readTime}</span>
-          <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-ink text-white leading-none">{series}</span>
+          <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-white/15 text-white leading-none">{series}</span>
         </div>
       </div>
     </div>
