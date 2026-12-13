@@ -53,6 +53,14 @@ const [featured, ...rest] = posts
                 <p class="text-muted m-0 text-[15px]">{post.data.dek}</p>
               </a>
             ))}
+            {rest.length < 2 && (
+              <div class="mt-auto grid gap-1.5 p-[18px_22px] border-[1.5px] border-dashed border-mist rounded-2xl hatch">
+                <span class="text-sm font-medium text-muted">In progress</span>
+                <span class="font-serif font-medium text-[20px] leading-[1.15] text-ink text-balance">
+                  Next article coming soon
+                </span>
+              </div>
+            )}
           </div>
         </div>
       ) : (

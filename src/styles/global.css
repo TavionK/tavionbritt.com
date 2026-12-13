@@ -129,7 +129,7 @@
   /* ── layout ───────────────────────────────────────────────── */
 
   .wrap {
-    max-width: 1240px;
+    max-width: 1440px;
     margin-inline: auto;
     padding-inline: max(5vw, 16px);
   }
@@ -484,4 +484,144 @@
     color: var(--color-gold);
     font-style: italic;
   }
+
+  /* ── post page header ─────────────────────────────────────── */
+
+  .phead-bg {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-bg);
+  }
+
+  .phead-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0 34px,
+      rgba(164, 117, 35, 0.28) 34px 35.5px,
+      transparent 35.5px 70px
+    );
+    -webkit-mask-image: radial-gradient(50% 100% at 100% 0%, #000 10%, transparent 72%);
+    mask-image: radial-gradient(50% 100% at 100% 0%, #000 10%, transparent 72%);
+  }
+
+  /* ── post table of contents ───────────────────────────────── */
+
+  .post-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--color-line);
+  }
+
+  .post-toc a {
+    display: block;
+    padding: 7px 0 7px 14px;
+    margin-left: -2px;
+    border-left: 2px solid transparent;
+    color: var(--color-muted);
+    font-size: 14.5px;
+    transition: color 0.15s;
+  }
+
+  .post-toc a:hover {
+    color: var(--color-ink);
+  }
+
+  .post-toc a.cur {
+    color: var(--color-ink);
+    border-left-color: var(--color-gold);
+    font-weight: 500;
+  }
+
+  /* ── code block copy button ───────────────────────────────── */
+
+  .code-wrap {
+    position: relative;
+    margin: 26px 0;
+  }
+
+  .code-wrap pre {
+    margin: 0;
+  }
+
+  .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(185, 194, 214, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* ── post article typography ──────────────────────────────────
+   Outside @layer so these beat @tailwindcss/typography utilities */
+
+.prose-post {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.prose-post h2 {
+  font-size: clamp(28px, 3vw, 34px);
+  margin-top: 52px;
+  margin-bottom: 14px;
+  scroll-margin-top: 96px;
+}
+
+.prose-post h2:first-child {
+  margin-top: 0;
+}
+
+.prose-post > p:first-of-type::first-letter {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 3.4em;
+  line-height: 0.8;
+  float: left;
+  margin: 8px 10px 0 0;
+  color: var(--color-gold);
+}
+
+.prose-post blockquote {
+  margin: 32px 0;
+  padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--color-gold);
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 27px);
+  line-height: 1.35;
+  color: var(--color-ink);
+  font-style: normal;
+  quotes: none;
+}
+
+.prose-post blockquote p {
+  margin: 0;
+}
+
+.prose-post blockquote::before,
+.prose-post blockquote::after {
+  content: none;
 }

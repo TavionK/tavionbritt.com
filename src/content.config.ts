@@ -10,7 +10,7 @@ const writing = defineCollection({
       dek: z.string(),
       pubDate: z.coerce.date(),
       series: z.enum(['Accessibility', "A Coder's Journey"]),
-      readTime: z.string(),
+      readTime: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       card: image().optional(),
