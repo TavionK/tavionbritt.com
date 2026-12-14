@@ -1,21 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro'
-import Hero from '../components/sections/Hero.astro'
-import Stack from '../components/sections/Stack.astro'
-import Work from '../components/sections/Work.astro'
-import Footer from '../components/sections/Footer.astro'
-import Contact from '../components/sections/Contact.astro'
 import Header from '../components/sections/Header.astro'
-const pageTitle = 'Tavion Britt | Home'
+import Hero from '../components/sections/Hero.astro'
+import A11y from '../components/sections/A11y.astro'
+import Work from '../components/sections/Work.astro'
+import WritingPreview from '../components/sections/WritingPreview.astro'
+import About from '../components/sections/About.astro'
+import Contact from '../components/sections/Contact.astro'
+import Footer from '../components/sections/Footer.astro'
 ---
 
-<Layout title={pageTitle}>
+<Layout title="Tavion Britt — Accessibility Engineer">
   <Header />
   <main id="main-content">
     <Hero />
-    <Stack />
+    <A11y />
     <Work />
-    <Contact />
+    <WritingPreview />
+    <About />
   </main>
+  <Contact />
   <Footer />
 </Layout>
