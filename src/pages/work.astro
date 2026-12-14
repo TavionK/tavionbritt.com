@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Header from '../components/sections/Header.astro'
+import Footer from '../components/sections/Footer.astro'
+import Project from '../components/ui/Project.astro'
+import { projects } from '../data/projects.ts'
+---
+
+<Layout
+  title="Work — Tavion Britt"
+  description="Sites and apps I've built, each keyboard-tested and checked with axe DevTools before shipping."
+>
+  <Header />
+  <main id="main-content">
+
+    <!-- Hero band -->
+    <section class="whero" aria-labelledby="work-heading">
+      <div class="wrap py-[clamp(44px,6vw,80px)]">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mist list-none p-0 m-0">
+            <li><a href="/" class="ally-ring-white text-mist hover:text-white underline-offset-4">Home</a></li>
+            <li aria-hidden="true" class="text-mist">/</li>
+            <li class="text-mist">Work</li>
+          </ol>
+        </nav>
+        <h1 id="work-heading" class="text-white mt-3.5 text-[clamp(40px,5vw,60px)]">
+          Work
+        </h1>
+        <p class="text-mist text-lg max-w-[38em] mt-4 mb-0">
+          Every project is keyboard-tested and run through axe DevTools. The
+          a11y note on each card says what I found and fixed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Projects grid -->
+    <section aria-labelledby="projects-heading" class="section-pad">
+      <div class="wrap">
+        <h2 id="projects-heading" class="sr-only">Projects</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5.5">
+          {projects.map((project) => (
+            <Project
+              num={project.num}
+              title={project.title}
+              category={project.category}
+              desc={project.desc}
+              a11yNote={project.a11yNote}
+              ghUrl={project.ghUrl}
+              demoUrl={project.demoUrl}
+              image={project.image}
+              imageAlt={project.imageAlt}
+              badges={project.badges}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
