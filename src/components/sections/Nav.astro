@@ -1,4 +1,5 @@
 ---
+import logoWhite from '../../assets/logoWhite.svg?raw'
 ---
 
 <div class="flex items-center gap-1 font-medium">
@@ -94,16 +95,17 @@
   aria-modal="true"
   tabindex="-1"
   inert
-  class="fixed top-0 right-0 bottom-0 z-30 w-70 bg-bg translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto shadow-drawer"
+  class="fixed top-0 right-0 bottom-0 z-30 w-72 bg-ink translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto shadow-drawer"
 >
   <div class="flex h-full flex-col px-6 pt-6 pb-10">
-    <!-- Close button -->
-    <div class="flex justify-end mb-10">
+    <!-- Top row: logo + close -->
+    <div class="flex items-center justify-between mb-10">
+      <span class="text-mist [&>svg]:h-7 [&>svg]:w-auto" set:html={logoWhite} />
       <button
         type="button"
         aria-label="Close main menu"
         id="mobile-menu-close"
-        class="ally-ring flex items-center justify-center min-h-11 min-w-11 rounded-lg border-[1.5px] border-line text-ink"
+        class="ally-ring-white flex items-center justify-center min-h-11 min-w-11 rounded-lg border-[1.5px] border-white/20 text-mist hover:text-white hover:border-white/40 transition-colors"
       >
         <svg
           width="20"
@@ -121,22 +123,25 @@
       </button>
     </div>
 
-    <ul class="flex flex-col gap-1 text-2xl font-medium">
-      <li>
-        <a class="ally-ring block py-3" href="/work" data-nav-link>Work</a>
+    <ul class="flex flex-col text-2xl font-medium">
+      <li class="border-t border-white/10">
+        <a class="ally-ring-white block py-4 text-white hover:text-mist transition-colors" href="/" data-nav-link>Home</a>
       </li>
-      <li>
-        <a class="ally-ring block py-3" href="/writing" data-nav-link>Writing</a>
+      <li class="border-t border-white/10">
+        <a class="ally-ring-white block py-4 text-white hover:text-mist transition-colors" href="/work" data-nav-link>Work</a>
       </li>
-      <li>
-        <a class="ally-ring block py-3" href="/about" data-nav-link>About</a>
+      <li class="border-t border-white/10">
+        <a class="ally-ring-white block py-4 text-white hover:text-mist transition-colors" href="/writing" data-nav-link>Writing</a>
+      </li>
+      <li class="border-t border-b border-white/10">
+        <a class="ally-ring-white block py-4 text-white hover:text-mist transition-colors" href="/about" data-nav-link>About</a>
       </li>
     </ul>
 
     <div class="mt-auto">
       <a
         href="/#contact"
-        class="ally-ring btn-solid w-full justify-center text-base"
+        class="ally-ring-white inline-flex items-center justify-center w-full min-h-[46px] px-5 rounded-[10px] font-semibold bg-white text-ink hover:bg-mist transition-colors"
         data-nav-link
       >
         Get in touch
