@@ -1,0 +1,226 @@
+---
+import { Image, getImage } from 'astro:assets'
+import Layout from './Layout.astro'
+import Header from '../components/sections/Header.astro'
+import Footer from '../components/sections/Footer.astro'
+import { getCollection } from 'astro:content'
+import defaultBanner from '../assets/default-banner.png'
+import tbMark from '../assets/tbMark.svg?raw'
+
+const { post, headings } = Astro.props
+const { title, dek, pubDate, series, ogImageAlt } = post.data
+
+const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length
+const readTime = post.data.readTime ?? `${Math.ceil(wordCount / 220)} min read`
+
+const ogImg = await getImage({ src: post.data.card ?? defaultBanner, format: 'webp', width: 1200 })
+const ogImageUrl = Astro.site
+  ? new URL(ogImg.src, Astro.site).href
+  : ogImg.src
+
+const allPosts = await getCollection('writing', ({ data }) => !data.draft)
+const sorted = allPosts.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+)
+
+const otherPosts = sorted.filter((p) => p.id !== post.id)
+const sameSeries = otherPosts.filter((p) => p.data.series === series)
+const otherSeries = otherPosts.filter((p) => p.data.series !== series)
+const keepReading = [...sameSeries, ...otherSeries].slice(0, 2)
+
+const h2s = headings.filter((h: { depth: number }) => h.depth === 2)
+
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+})
+---
+
+<Layout
+  title={`${title} — Tavion Britt`}
+  description={dek}
+  ogImage={ogImageUrl}
+  ogImageAlt={ogImageAlt}
+>
+  <Header />
+  <main id="main-content">
+
+    <!-- Post header -->
+    <div class="phead-bg border-b border-white/15">
+      <div class="wrap py-[clamp(36px,5vw,64px)]">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mist list-none p-0 m-0">
+            <li><a href="/" class="ally-ring-white text-mist hover:text-white underline-offset-4">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/writing" class="ally-ring-white text-mist hover:text-white underline-offset-4">Writing</a></li>
+            <li aria-hidden="true">/</li>
+            <li>{series}</li>
+          </ol>
+        </nav>
+        <h1 class="mt-[18px] text-[clamp(38px,5vw,58px)] text-white">{title}</h1>
+        <p class="text-[19px] text-mist max-w-[36em] mt-[18px]">{dek}</p>
+        <div class="flex flex-wrap items-center gap-x-[18px] gap-y-[10px] mt-[26px] text-[15px] text-mist">
+          <span class="flex items-center gap-[10px] text-white font-semibold">
+            <span
+              class="w-10 h-10 rounded-full bg-white/15 grid place-items-center flex-shrink-0 text-gold [&>svg]:w-[22px] [&>svg]:h-auto"
+              aria-hidden="true"
+              set:html={tbMark}
+            ></span>
+            Tavion Britt
+          </span>
+          <span>{formattedDate}</span>
+          <span>{readTime}</span>
+          <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-white/15 text-white leading-none">{series}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout -->
+    <div class="wrap py-12 grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 lg:gap-[clamp(32px,5vw,72px)] items-start">
+
+      <!-- Table of contents -->
+      {
+        h2s.length > 0 && (
+          <nav
+            aria-label="On this page"
+            class="post-toc lg:sticky lg:top-24 lg:self-start
+                   max-lg:bg-white max-lg:border max-lg:border-line max-lg:rounded-2xl max-lg:p-4"
+          >
+            <p class="text-[13.5px] text-muted font-semibold mb-[10px]">On this page</p>
+            <ol>
+              {h2s.map((h: { slug: string; text: string }) => (
+                <li>
+                  <a href={`#${h.slug}`} class="ally-ring">
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )
+      }
+
+      <!-- Article -->
+      <article>
+        <div class="prose prose-post max-w-none">
+          <slot />
+        </div>
+
+        <!-- LinkedIn follow box -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-b border-line py-5 mt-11 text-[15px] text-muted">
+          <span>Found this useful? I share shorter takeaways on LinkedIn.</span>
+          <div class="flex gap-[10px] flex-wrap">
+            <a
+              href="https://www.linkedin.com/in/tavionb/"
+              class="ally-ring btn-solid"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Follow on LinkedIn</a>
+            <button
+              type="button"
+              id="copy-link-btn"
+              class="ally-ring btn-ghost cursor-pointer font-semibold"
+            >Copy link</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Keep reading -->
+    {
+      keepReading.length > 0 && (
+        <section aria-labelledby="keep-reading-heading" class="border-t border-line">
+          <div class="wrap pt-5 pb-16">
+            <h2
+              id="keep-reading-heading"
+              class="font-serif font-medium text-[28px] leading-[1.05] tracking-[-0.02em] text-muted mb-[18px]"
+            >
+              Keep reading
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-[18px]">
+              {keepReading.map((kp, i) => {
+                const isSameSeries = kp.data.series === series
+                return (
+                  <a
+                    href={`/writing/${kp.id.replace(/\/index$/, '')}`}
+                    class="ally-ring grid gap-2 p-[22px] bg-white border border-line rounded-2xl no-underline transition-[border-color,box-shadow] duration-200 hover:border-mist hover:shadow-[0_14px_30px_-22px_rgba(23,35,64,.35)]"
+                  >
+                    <small class="text-[14px] text-muted font-normal">
+                      {kp.data.series}{i === 0 && isSameSeries ? ': pairs with this post' : ''}
+                    </small>
+                    <span class="font-serif font-medium text-[22px] leading-[1.2] text-ink tracking-[-0.01em]">
+                      {kp.data.title}
+                    </span>
+                  </a>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // Scrollspy: highlight active ToC link as user scrolls
+  const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('.post-toc a')]
+  if (tocLinks.length > 0) {
+    const headings = tocLinks.map((a) =>
+      document.querySelector(a.getAttribute('href') ?? ''),
+    )
+    const mark = () => {
+      let active = 0
+      headings.forEach((h, i) => {
+        if (h && h.getBoundingClientRect().top < 140) active = i
+      })
+      tocLinks.forEach((a, i) => a.classList.toggle('cur', i === active))
+    }
+    window.addEventListener('scroll', mark, { passive: true })
+    mark()
+  }
+
+  // Copy button on every code block
+  document.querySelectorAll<HTMLElement>('article pre').forEach((pre) => {
+    const wrap = document.createElement('div')
+    wrap.className = 'code-wrap'
+    pre.parentNode?.insertBefore(wrap, pre)
+    wrap.appendChild(pre)
+
+    const btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'copy-btn ally-ring'
+    btn.textContent = 'Copy'
+    wrap.appendChild(btn)
+
+    btn.addEventListener('click', async () => {
+      const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? ''
+      try {
+        await navigator.clipboard.writeText(text)
+        btn.textContent = 'Copied'
+      } catch {
+        btn.textContent = 'Select to copy'
+      }
+      setTimeout(() => {
+        btn.textContent = 'Copy'
+      }, 1600)
+    })
+  })
+
+  // Copy page link
+  const copyLinkBtn = document.getElementById('copy-link-btn') as HTMLButtonElement | null
+  copyLinkBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      copyLinkBtn.textContent = 'Copied'
+    } catch {
+      copyLinkBtn.textContent = 'Copy failed'
+    }
+    setTimeout(() => {
+      copyLinkBtn.textContent = 'Copy link'
+    }, 1600)
+  })
+</script>
