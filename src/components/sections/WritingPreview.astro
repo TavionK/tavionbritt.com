@@ -41,9 +41,11 @@ const [featured, ...rest] = posts
               </div>
             )}
             <div class="p-[22px_24px_24px] grid gap-2.5">
-              <span class="text-sm font-medium text-muted">
-                {featured.data.series}: {featured.data.readTime}
-              </span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[12px] font-medium rounded-full px-2.5 py-1 bg-ink text-white whitespace-nowrap">{featured.data.pillar}</span>
+                <span class="text-[12px] font-medium rounded-full px-2.5 py-1 border border-line text-muted whitespace-nowrap">{featured.data.type}</span>
+                {featured.data.readTime && <span class="text-sm text-muted">{featured.data.readTime}</span>}
+              </div>
               <span class="font-serif font-medium text-[clamp(24px,2.6vw,32px)] leading-[1.15] tracking-[-0.01em] text-ink text-balance">
                 {featured.data.title}
               </span>
@@ -58,9 +60,11 @@ const [featured, ...rest] = posts
                 href={`/writing/${post.id.replace(/\/index$/, '')}`}
                 class="ally-ring wrow-card"
               >
-                <span class="text-sm font-medium text-muted">
-                  {post.data.series}: {post.data.readTime}
-                </span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[12px] font-medium rounded-full px-2.5 py-1 bg-ink text-white whitespace-nowrap">{post.data.pillar}</span>
+                  <span class="text-[12px] font-medium rounded-full px-2.5 py-1 border border-line text-muted whitespace-nowrap">{post.data.type}</span>
+                  {post.data.readTime && <span class="text-sm text-muted">{post.data.readTime}</span>}
+                </div>
                 <span class="font-serif font-medium text-[clamp(21px,2vw,24px)] leading-[1.15] text-ink text-balance">
                   {post.data.title}
                 </span>

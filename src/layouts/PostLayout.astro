@@ -8,7 +8,7 @@ import defaultBanner from '../assets/default-banner.png'
 import tbMark from '../assets/tbMark.svg?raw'
 
 const { post, headings } = Astro.props
-const { title, dek, pubDate, series, ogImageAlt } = post.data
+const { title, dek, pubDate, pillar, type, ogImageAlt } = post.data
 
 const wordCount = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length
 const readTime = post.data.readTime ?? `${Math.ceil(wordCount / 220)} min read`
@@ -24,9 +24,9 @@ const sorted = allPosts.sort(
 )
 
 const otherPosts = sorted.filter((p) => p.id !== post.id)
-const sameSeries = otherPosts.filter((p) => p.data.series === series)
-const otherSeries = otherPosts.filter((p) => p.data.series !== series)
-const keepReading = [...sameSeries, ...otherSeries].slice(0, 2)
+const samePillar = otherPosts.filter((p) => p.data.pillar === pillar)
+const otherPillar = otherPosts.filter((p) => p.data.pillar !== pillar)
+const keepReading = [...samePillar, ...otherPillar].slice(0, 2)
 
 const h2s = headings.filter((h: { depth: number }) => h.depth === 2)
 
@@ -55,7 +55,7 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
             <li aria-hidden="true">/</li>
             <li><a href="/writing" class="ally-ring-white text-mist hover:text-white underline-offset-4">Writing</a></li>
             <li aria-hidden="true">/</li>
-            <li>{series}</li>
+            <li>{pillar}</li>
           </ol>
         </nav>
         <h1 class="mt-[18px] text-[clamp(38px,5vw,58px)] text-white">{title}</h1>
@@ -71,7 +71,8 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
           </span>
           <span>{formattedDate}</span>
           <span>{readTime}</span>
-          <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-white/15 text-white leading-none">{series}</span>
+          <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-white/15 text-white leading-none whitespace-nowrap">{pillar}</span>
+          <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-white/10 text-mist leading-none whitespace-nowrap">{type}</span>
         </div>
       </div>
     </div>
@@ -140,14 +141,14 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-[18px]">
               {keepReading.map((kp, i) => {
-                const isSameSeries = kp.data.series === series
+                const isSamePillar = kp.data.pillar === pillar
                 return (
                   <a
                     href={`/writing/${kp.id.replace(/\/index$/, '')}`}
                     class="ally-ring grid gap-2 p-[22px] bg-white border border-line rounded-2xl no-underline transition-[border-color,box-shadow] duration-200 hover:border-mist hover:shadow-[0_14px_30px_-22px_rgba(23,35,64,.35)]"
                   >
                     <small class="text-[14px] text-muted font-normal">
-                      {kp.data.series}{i === 0 && isSameSeries ? ': pairs with this post' : ''}
+                      {kp.data.pillar}{i === 0 && isSamePillar ? ': pairs with this post' : ''}
                     </small>
                     <span class="font-serif font-medium text-[22px] leading-[1.2] text-ink tracking-[-0.01em]">
                       {kp.data.title}
