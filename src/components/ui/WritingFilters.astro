@@ -1,0 +1,38 @@
+---
+interface Props {
+  activePillar: 'all' | 'accessibility' | 'engineering' | 'off-the-clock'
+}
+
+const { activePillar } = Astro.props
+
+const filters = [
+  { label: 'All',           href: '/writing',          key: 'all' },
+  { label: 'Accessibility', href: '/writing/accessibility',  key: 'accessibility' },
+  { label: 'Engineering',   href: '/writing/engineering',    key: 'engineering' },
+  { label: 'Off the Clock', href: '/writing/off-the-clock',  key: 'off-the-clock' },
+] as const
+---
+
+<nav aria-label="Filter by pillar">
+  <ul class="flex flex-wrap gap-2">
+    {filters.map(({ label, href, key }) => {
+      const isActive = activePillar === key
+      return (
+        <li>
+          <a
+            href={href}
+            aria-current={isActive ? 'page' : undefined}
+            class={[
+              'ally-ring inline-flex items-center min-h-11 px-4 rounded-full border text-[15px] font-medium transition-colors',
+              isActive
+                ? 'bg-ink border-ink text-white'
+                : 'bg-white border-line text-ink hover:border-mist',
+            ].join(' ')}
+          >
+            {label}
+          </a>
+        </li>
+      )
+    })}
+  </ul>
+</nav>
