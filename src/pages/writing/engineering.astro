@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets'
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import Header from '../../components/sections/Header.astro'
+import Footer from '../../components/sections/Footer.astro'
+import WritingFilters from '../../components/ui/WritingFilters.astro'
+import defaultBanner from '../../assets/default-banner.png'
+
+const allPosts = await getCollection('writing', ({ data }) => !data.draft)
+const posts = allPosts
+  .filter((p) => p.data.pillar === 'Engineering')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+
+const postData = posts.map((p) => {
+  const wordCount = (p.body ?? '').trim().split(/\s+/).filter(Boolean).length
+  const readTime = p.data.readTime ?? `${Math.ceil(wordCount / 220)} min read`
+  const thumb = p.data.card ?? defaultBanner
+  const slug = p.id.replace(/\/index$/, '')
+  const dateStr = p.data.pubDate.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+  })
+  const isoDate = p.data.pubDate.toISOString().slice(0, 10)
+  const year = p.data.pubDate.getFullYear()
+  return { p, readTime, thumb, slug, dateStr, isoDate, year }
+})
+
+const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
+---
+
+<Layout
+  title="Engineering — Writing — Tavion Britt"
+  description="Build logs, project notes, and what I'm figuring out as I go."
+>
+  <Header />
+  <main id="main-content">
+
+    <section class="whero" aria-labelledby="writing-heading">
+      <div class="wrap py-[clamp(44px,6vw,80px)]">
+        <nav aria-label="Breadcrumb">
+          <ol class="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-mist list-none p-0 m-0">
+            <li><a href="/" class="ally-ring-white text-mist hover:text-white underline-offset-4">Home</a></li>
+            <li aria-hidden="true" class="text-mist">/</li>
+            <li><a href="/writing" class="ally-ring-white text-mist hover:text-white underline-offset-4">Writing</a></li>
+            <li aria-hidden="true" class="text-mist">/</li>
+            <li class="text-mist">Engineering</li>
+          </ol>
+        </nav>
+        <h1 id="writing-heading" class="text-white mt-3.5 text-[clamp(40px,5vw,60px)]">
+          Engineering
+        </h1>
+        <p class="text-mist text-lg max-w-[38em] mt-4 mb-0">
+          Build logs, project notes, and what I'm figuring out as I go.
+        </p>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="pt-7 pb-2">
+        <WritingFilters activePillar="engineering" />
+      </div>
+
+      {postData.length > 0 ? (
+        <div id="writing-list">
+          {years.map((year) => {
+            const group = postData.filter((d) => d.year === year)
+            return (
+              <section
+                aria-labelledby={`year-${year}`}
+                class="grid grid-cols-[140px_1fr] gap-6 py-7 border-t border-line max-[760px]:grid-cols-1 max-[760px]:gap-3"
+              >
+                <h2
+                  id={`year-${year}`}
+                  class="text-gold font-serif font-medium text-[34px] leading-none tracking-[-0.02em] mt-0"
+                >
+                  {year}
+                </h2>
+                <ol class="grid gap-3 list-none p-0 m-0">
+                  {group.map(({ p, readTime, thumb, slug, dateStr, isoDate }) => (
+                    <li>
+                      <a href={`/writing/${slug}`} class="post-card ally-ring">
+                        <Image
+                          src={thumb}
+                          alt=""
+                          width={240}
+                          height={240}
+                          class="post-card-thumb"
+                        />
+                        <div class="post-card-body">
+                          <span class="post-card-title">{p.data.title}</span>
+                          <p class="post-card-meta"><time datetime={isoDate}>{dateStr}</time> · {readTime}</p>
+                          <p class="post-card-desc">{p.data.dek}</p>
+                          <div class="post-card-tags">
+                            <span class="text-[12px] font-medium rounded-full px-2.5 py-1 bg-ink text-white whitespace-nowrap">{p.data.pillar}</span>
+                            <span class="text-[12px] font-medium rounded-full px-2.5 py-1 border border-line text-muted whitespace-nowrap">{p.data.type}</span>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          })}
+        </div>
+      ) : (
+        <p class="py-16 text-center text-muted border-t border-line mt-7">
+          No Engineering posts yet — check back soon.
+        </p>
+      )}
+
+      <div class="flex flex-wrap gap-[10px_24px] items-center justify-between px-6 py-6 my-5 mb-16 rounded-2xl bg-soft">
+        <p class="max-w-[40em] m-0">
+          <strong>New posts every few weeks.</strong> Follow along on LinkedIn, where I share short takeaways from each one.
+        </p>
+        <a
+          href="https://www.linkedin.com/in/tavionb/"
+          class="btn-solid ally-ring"
+          rel="noopener noreferrer"
+        >
+          Follow on LinkedIn
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

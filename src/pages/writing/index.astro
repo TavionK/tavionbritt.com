@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
 import Header from '../../components/sections/Header.astro'
 import Footer from '../../components/sections/Footer.astro'
+import WritingFilters from '../../components/ui/WritingFilters.astro'
 import defaultBanner from '../../assets/default-banner.png'
 
 const allPosts = await getCollection('writing', ({ data }) => !data.draft)
@@ -14,7 +15,7 @@ const posts = allPosts.sort(
 const postData = posts.map((p) => {
   const wordCount = (p.body ?? '').trim().split(/\s+/).filter(Boolean).length
   const readTime = p.data.readTime ?? `${Math.ceil(wordCount / 220)} min read`
-  const thumb = p.data.card ?? p.data.cover ?? defaultBanner
+  const thumb = p.data.card ?? defaultBanner
   const slug = p.id.replace(/\/index$/, '')
   const dateStr = p.data.pubDate.toLocaleDateString('en-US', {
     month: 'short',
@@ -30,7 +31,7 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
 
 <Layout
   title="Writing — Tavion Britt"
-  description="Deep dives on accessibility testing, and a learning journal of what I'm building and figuring out along the way."
+  description="Articles on accessibility, engineering, and life off the clock — written for people who care about how the web works."
 >
   <Header />
   <main id="main-content">
@@ -49,41 +50,23 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
           Writing
         </h1>
         <p class="text-mist text-lg max-w-[38em] mt-4 mb-0">
-          Deep dives on accessibility testing, and a learning journal of what
-          I'm building and figuring out along the way.
+          Articles on accessibility, engineering, and life off the clock — written for people who care about how the web works.
         </p>
-        <div class="grid grid-cols-2 gap-3.5 mt-7 max-w-[760px] max-sm:grid-cols-1">
-          <div class="border border-white/20 rounded-2xl px-[18px] py-4 bg-white/5">
-            <b class="block font-semibold text-white">Accessibility</b>
-            <span class="text-mist text-[14.5px]">Audits, testing methods and fixes from real sites.</span>
-          </div>
-          <div class="border border-white/20 rounded-2xl px-[18px] py-4 bg-white/5">
-            <b class="block font-semibold text-white">A Coder's Journey</b>
-            <span class="text-mist text-[14.5px]">Build logs and monthly notes on what I'm learning.</span>
-          </div>
-        </div>
       </div>
     </section>
 
     <div class="wrap">
 
-      <!-- Tools row (hidden via noscript when JS is off) -->
+      <!-- Pillar filters -->
+      <div class="pt-7 pb-2">
+        <WritingFilters activePillar="all" />
+      </div>
+
+      <!-- Search (requires JS; hidden without it) -->
       <noscript>
-        <style>#writing-tools { display: none; }</style>
+        <style>#writing-search-row { display: none; }</style>
       </noscript>
-      <div
-        id="writing-tools"
-        class="flex flex-wrap gap-3 items-center justify-between pt-7 pb-2"
-      >
-        <div
-          role="group"
-          aria-label="Filter by series"
-          class="flex flex-wrap gap-2"
-        >
-          <button type="button" class="filter-chip ally-ring" data-filter="" aria-pressed="true">All</button>
-          <button type="button" class="filter-chip ally-ring" data-filter="Accessibility" aria-pressed="false">Accessibility</button>
-          <button type="button" class="filter-chip ally-ring" data-filter="A Coder's Journey" aria-pressed="false">A Coder's Journey</button>
-        </div>
+      <div id="writing-search-row" class="flex flex-wrap gap-3 items-center pt-3 pb-2">
         <label class="relative flex-[1_1_260px] max-w-xs">
           <span class="sr-only">Search posts</span>
           <svg
@@ -131,7 +114,7 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
               <ol class="grid gap-3 list-none p-0 m-0">
                 {group.map(({ p, readTime, thumb, slug, dateStr, isoDate }) => (
                   <li
-                    data-series={p.data.series}
+                    data-pillar={p.data.pillar}
                     data-search={`${p.data.title} ${p.data.dek}`.toLowerCase()}
                   >
                     <a
@@ -150,15 +133,8 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
                         <p class="post-card-meta"><time datetime={isoDate}>{dateStr}</time> · {readTime}</p>
                         <p class="post-card-desc">{p.data.dek}</p>
                         <div class="post-card-tags">
-                          {p.data.series === 'Accessibility' ? (
-                            <span class="text-[13px] font-medium rounded-full px-[10px] py-1 bg-ink text-white whitespace-nowrap">
-                              Accessibility
-                            </span>
-                          ) : (
-                            <span class="text-[13px] font-medium rounded-full px-[10px] py-1 border-[1.5px] border-ink text-ink hatch whitespace-nowrap">
-                              A Coder's Journey
-                            </span>
-                          )}
+                          <span class="text-[12px] font-medium rounded-full px-2.5 py-1 bg-ink text-white whitespace-nowrap">{p.data.pillar}</span>
+                          <span class="text-[12px] font-medium rounded-full px-2.5 py-1 border border-line text-muted whitespace-nowrap">{p.data.type}</span>
                         </div>
                       </div>
                     </a>
@@ -183,7 +159,7 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
           id="writing-clear"
           class="btn-ghost ally-ring mt-2.5"
         >
-          Clear search and filters
+          Clear search
         </button>
       </div>
 
@@ -208,18 +184,16 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
 
 <script>
 {
-  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]')
   const searchInput = document.getElementById('writing-search') as HTMLInputElement | null
   const countEl = document.getElementById('writing-count')
   const listEl = document.getElementById('writing-list')
   const emptyEl = document.getElementById('writing-empty')
   const clearBtn = document.getElementById('writing-clear')
 
-  let activeFilter = ''
   let activeQuery = ''
 
   function getItems() {
-    return listEl ? Array.from(listEl.querySelectorAll<HTMLElement>('li[data-series]')) : []
+    return listEl ? Array.from(listEl.querySelectorAll<HTMLElement>('li[data-pillar]')) : []
   }
 
   function update() {
@@ -228,17 +202,14 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
     let visible = 0
 
     items.forEach((li) => {
-      const seriesMatch = !activeFilter || li.dataset.series === activeFilter
       const searchMatch = !q || (li.dataset.search ?? '').includes(q)
-      const show = seriesMatch && searchMatch
-      li.hidden = !show
-      if (show) visible++
+      li.hidden = !searchMatch
+      if (searchMatch) visible++
     })
 
-    // hide year sections that have no visible posts
     if (listEl) {
       listEl.querySelectorAll<HTMLElement>('section[data-year]').forEach((sec) => {
-        const anyVisible = Array.from(sec.querySelectorAll<HTMLElement>('li[data-series]')).some(
+        const anyVisible = Array.from(sec.querySelectorAll<HTMLElement>('li[data-pillar]')).some(
           (li) => !li.hidden,
         )
         sec.hidden = !anyVisible
@@ -249,33 +220,19 @@ const years = [...new Set(postData.map((d) => d.year))].sort((a, b) => b - a)
 
     if (countEl) {
       const total = items.length
-      if (!activeFilter && !q) {
+      if (!q) {
         countEl.textContent = `${total} ${total === 1 ? 'post' : 'posts'}`
-      } else if (activeFilter && !q) {
-        countEl.textContent = `${visible} ${visible === 1 ? 'post' : 'posts'} in ${activeFilter}`
-      } else if (!activeFilter && q) {
-        countEl.textContent = `${visible} ${visible === 1 ? 'post' : 'posts'} matching "${activeQuery.trim()}"`
       } else {
-        countEl.textContent = `${visible} ${visible === 1 ? 'post' : 'posts'} in ${activeFilter} matching "${activeQuery.trim()}"`
+        countEl.textContent = `${visible} ${visible === 1 ? 'post' : 'posts'} matching "${activeQuery.trim()}"`
       }
     }
   }
 
   function resetAll() {
-    activeFilter = ''
     activeQuery = ''
     if (searchInput) searchInput.value = ''
-    chips.forEach((c, i) => c.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'))
     update()
   }
-
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      activeFilter = chip.dataset.filter ?? ''
-      chips.forEach((c) => c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'))
-      update()
-    })
-  })
 
   searchInput?.addEventListener('input', (e) => {
     activeQuery = (e.target as HTMLInputElement).value
